@@ -1,8 +1,8 @@
 class Deploys < Formula
   desc "Turn off Git auto-deploy on Vercel, Render and more, then deploy by hand"
   homepage "https://deploycenter.app/"
-  url "https://github.com/Pschmetzer/deploy-center/releases/download/v0.16.0/deploys-cli-0.16.0.tar.gz"
-  sha256 "34bdca052d7d0b6dec7b85894cf6023b847c974f2af3ff36d611eb0c79deea39"
+  url "https://github.com/Pschmetzer/deploy-center/releases/download/v0.17.0/deploys-cli-0.17.0.tar.gz"
+  sha256 "97d2fa6b574f17855f8b46d844d00b15b8d427e0025991a755785867ff789269"
   license "MIT"
 
   livecheck do
@@ -20,6 +20,8 @@ class Deploys < Formula
     # lib/: team file, two-person rule, observers, GitLab, simulate and ledger. deploys reads
     # it next to itself (libexec), like providers/.
     libexec.install "lib" if File.directory?("lib")
+    # The pre-push hook `deploys hooks install` copies into a repo: it looks for it next to deploys.
+    (libexec/"integrations/hooks").install "integrations/hooks/pre-push" if File.exist?("integrations/hooks/pre-push")
     (bin/"deploys").write_env_script libexec/"deploys", {}
     doc.install "README-CLI.md"
     man1.install "man/deploys.1" if File.exist?("man/deploys.1")
