@@ -1,8 +1,8 @@
 class Deploys < Formula
   desc "Turn off Git auto-deploy on Vercel, Render and more, then deploy by hand"
   homepage "https://deploycenter.app/"
-  url "https://github.com/Pschmetzer/deploy-center/releases/download/v0.17.0/deploys-cli-0.17.0.tar.gz"
-  sha256 "97d2fa6b574f17855f8b46d844d00b15b8d427e0025991a755785867ff789269"
+  url "https://github.com/Pschmetzer/deploy-center/releases/download/v0.17.1/deploys-cli-0.17.1.tar.gz"
+  sha256 "2f3269430ee8cafdaf461f6a899db7b94840b63fd11097e01cae48b4856cebb3"
   license "MIT"
 
   livecheck do
