@@ -2,7 +2,7 @@ cask "deploy-center" do
   version "0.19.0"
   sha256 "b32797a8c63b2b42edaa33454aa41e2edc6fb30e2ec25ffd57241b6f22b4d42d"
 
-  url "https://github.com/Pschmetzer/deploy-center/releases/download/v#{version}/DeployCenter-#{version}-universal.zip"
+  url "https://github.com/Pschmetzer/deploy-center-app/releases/download/v#{version}/DeployCenter-#{version}-universal.zip"
   name "Deploy Center"
   desc "Turn off Git auto-deploy on Vercel, Render and more, and deploy by hand"
   homepage "https://deploycenter.app/"

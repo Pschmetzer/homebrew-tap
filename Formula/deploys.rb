@@ -5,6 +5,8 @@ class Deploys < Formula
   sha256 "90a3de3b42f410cecfe88003d7a3e4bd147f6f97924c1227a8a99095b8db52e6"
   license "MIT"
 
+  disable! date: "2026-12-30", because: "the CLI is no longer publicly distributed; it ships with the Mac app (cask deploy-center)"
+
   livecheck do
     url :stable
     strategy :github_latest
