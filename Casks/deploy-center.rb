@@ -1,6 +1,6 @@
 cask "deploy-center" do
-  version "0.17.1"
-  sha256 "3550a96c6a9705f8ff029a65c6182e32c05b2e0bfa78a0cfbc0fd3103783f8f9"
+  version "0.19.0"
+  sha256 "b32797a8c63b2b42edaa33454aa41e2edc6fb30e2ec25ffd57241b6f22b4d42d"
 
   url "https://github.com/Pschmetzer/deploy-center/releases/download/v#{version}/DeployCenter-#{version}-universal.zip"
   name "Deploy Center"
@@ -8,8 +8,8 @@ cask "deploy-center" do
   homepage "https://deploycenter.app/"
 
   livecheck do
-    url :url
-    strategy :github_latest
+    url "https://deploycenter.app/appcast.xml"
+    strategy :sparkle, &:short_version
   end
 
   depends_on formula: "jq"
@@ -21,18 +21,22 @@ cask "deploy-center" do
 
   app "Deploy Center.app"
 
-  # The launchd jobs of guard, autofix and the daily deploy would call a deleted program otherwise.
+  # Every launchd job of the app and the script (guard, autofix, perf, mcp ...) would call a deleted program
+  # otherwise, and one with KeepAlive would be started again and again. The wildcards cover new jobs too.
   uninstall launchctl: [
-              "app.deploycenter.guard",
-              "app.deploycenter.autofix",
-              "app.deploycenter.daily",
+              "app.deploycenter.*",
+              "com.deploycenter.*",
             ],
             quit:      "app.deploycenter.mac"
 
   # ~/.config/deploys stays: it holds which repo each disconnected Vercel project came from.
   zap trash: [
+    "~/Library/Application Support/app.deploycenter.mac",
+    "~/Library/Caches/app.deploycenter.mac",
+    "~/Library/HTTPStorages/app.deploycenter.mac",
     "~/Library/Logs/DeployCenter.log",
     "~/Library/Preferences/app.deploycenter.mac.plist",
+    "~/Library/WebKit/app.deploycenter.mac",
   ]
 
   caveats <<~EOS
@@ -40,5 +44,8 @@ cask "deploy-center" do
       brew trust pschmetzer/tap
     Without admin rights, install into your own Applications folder:
       brew install --cask --appdir="$HOME/Applications" deploy-center
+    The app does not put the deploys command into your Terminal on its own. For that, click
+    Settings > Help > Install the deploys command, or:
+      brew install pschmetzer/tap/deploys
   EOS
 end
