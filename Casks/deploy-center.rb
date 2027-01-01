@@ -1,6 +1,6 @@
 cask "deploy-center" do
-  version "0.20.0"
-  sha256 "3e930a97c7793e875927fb2196bcae95685ecf9cb8fa1cd191c03f8b18a2e121"
+  version "0.21.0"
+  sha256 "441689709ad89b69a7c35ea6b494eacc84db145f568463edcd6d54269b8d1775"
 
   url "https://github.com/Pschmetzer/deploy-center-app/releases/download/v#{version}/DeployCenter-#{version}-universal.zip"
   name "Deploy Center"
